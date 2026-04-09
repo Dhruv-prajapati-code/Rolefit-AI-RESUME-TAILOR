@@ -1,0 +1,41 @@
+# ============================================
+# RoleFit — Active Configuration
+# ============================================
+# These are the ACTUAL values used by the running app.
+# Backend reads from: backend/.env
+# Frontend reads from: frontend/.env.local
+
+# --- Database (PostgreSQL) ---
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=resume_app
+DB_USER=postgres
+DB_PASSWORD=rolefit2026
+
+# --- Backend Server ---
+PORT=5000
+FRONTEND_URL=http://localhost:3000
+
+# --- AI Engine (Ollama) ---
+OLLAMA_API_URL=http://localhost:11434
+OLLAMA_MODEL=mistral
+
+# --- Auth ---
+JWT_SECRET=rolefit-jwt-secret-2026-xK9mP2qR
+
+# ============================================
+# Networking Rules
+# ============================================
+# Local dev:      use localhost (current setup)
+# Docker Compose: use service names (postgres, ollama, frontend, backend)
+# Kubernetes:     use service names (postgres-service, ollama-service, etc.)
+# NEVER hardcode URLs in source code — always use env vars.
+
+# ============================================
+# Setup Status
+# ============================================
+# PostgreSQL:  ✅ Running on port 5432
+# Database:    ✅ resume_app created with schema
+# Ollama:      ✅ Installed (run: ollama serve && ollama pull mistral)
+# Backend:     Run: cd backend && npm run dev
+# Frontend:    Run: cd frontend && npm run dev

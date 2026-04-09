@@ -1,0 +1,68 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=0.4in, top=0.3in, right=0.4in, bottom=0.3in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+
+% Disable page numbers
+\pagestyle{empty}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\uppercase}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+% Remove paragraph indentation
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=*, itemsep=2pt, parsep=1pt, topsep=2pt}
+
+\begin{document}
+
+% ===== HEADER =====
+\begin{center}
+  {\LARGE\textbf{<<NAME>>}} \\[3pt]
+  \small
+  \faMapMarker\ {<<LOCATION>>} \hfill \faPhone\ {<<PHONE>>} \hfill \faEnvelope\ {<<EMAIL>>} \\[2pt]
+  {<<LINKEDIN>>} \quad {<<GITHUB>>} \quad {<<PORTFOLIO>>}
+\end{center}
+
+% ===== SUMMARY =====
+<<#SUMMARY>>
+\section{Summary}
+<<SUMMARY>>
+<</SUMMARY>>
+
+% ===== SKILLS =====
+<<#SKILLS>>
+\section{Technical Skills}
+<<SKILLS>>
+<</SKILLS>>
+
+% ===== EXPERIENCE =====
+<<#EXPERIENCE>>
+\section{Experience}
+<<EXPERIENCE_ENTRIES>>
+<</EXPERIENCE>>
+
+% ===== PROJECTS =====
+<<#PROJECTS>>
+\section{Projects}
+<<PROJECT_ENTRIES>>
+<</PROJECTS>>
+
+% ===== EDUCATION =====
+<<#EDUCATION>>
+\section{Education}
+<<EDUCATION_ENTRIES>>
+<</EDUCATION>>
+
+% ===== CERTIFICATIONS =====
+<<#CERTIFICATIONS>>
+\section{Certifications}
+<<CERTIFICATIONS>>
+<</CERTIFICATIONS>>
+
+\end{document}
