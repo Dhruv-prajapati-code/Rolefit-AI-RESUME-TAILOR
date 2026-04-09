@@ -10,6 +10,11 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/actuator/health`)
+      .then(res => res.json())
+      .then(data => console.log('Backend health:', data))
+      .catch(err => console.error('Backend health missing:', err));
+
     if (!loading && user) {
       router.push('/dashboard');
     }

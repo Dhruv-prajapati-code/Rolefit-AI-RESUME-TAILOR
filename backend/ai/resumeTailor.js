@@ -34,6 +34,7 @@ ${bulletsText}
 FORMAT:
 Return JSON: { "tailored_bullets": ["bullet1", "bullet2", ...] }
 
+Return ONLY valid output. No explanations.
 Return only JSON.`;
 
   const response = await callOllama(prompt);

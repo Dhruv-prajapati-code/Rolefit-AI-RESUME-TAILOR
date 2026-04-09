@@ -30,6 +30,10 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+app.get('/actuator/health', (_req, res) => {
+  res.json({ status: 'UP' });
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/resumes', resumeRoutes);
 app.use('/api/projects', projectRoutes);

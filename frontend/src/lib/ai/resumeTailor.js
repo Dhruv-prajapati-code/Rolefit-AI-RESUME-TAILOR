@@ -31,6 +31,7 @@ ${bulletsText}
 
 Return JSON: { "tailored_bullets": ["bullet1", "bullet2", ...] }
 
+Return ONLY valid output. No explanations.
 Return only JSON.`;
 
   const response = await callOllama(prompt);
@@ -53,6 +54,7 @@ Current Skills: ${skillsText}
 
 Return JSON: { "tailored_skills": ["Skill 1", "Skill 2", ...] }
 
+Return ONLY valid output. No explanations.
 Return only JSON.`;
 
   const response = await callOllama(prompt);
@@ -72,6 +74,7 @@ CRITICAL RULES:
 3. PRESERVE STRUCTURE: Do NOT add, remove, or reorganize projects, titles, or headers. Only optimize the text strings inside them.
 4. AGGRESSIVE OPTIMIZATION: Rewrite bullets to match required keywords and titles.
 5. Output ONLY raw updated LaTeX code. No code blocks, no descriptions, no markdown.
+6. Return ONLY valid output. No explanations.
 
 Target Job Description:
 """
@@ -91,10 +94,15 @@ ${latexCode}
   }
 
   let cleaned = response.trim();
-  if (cleaned.startsWith('\`\`\`latex')) cleaned = cleaned.substring(8);
-  else if (cleaned.startsWith('\`\`\`tex')) cleaned = cleaned.substring(6);
-  else if (cleaned.startsWith('\`\`\`')) cleaned = cleaned.substring(3);
-  if (cleaned.endsWith('\`\`\`')) cleaned = cleaned.substring(0, cleaned.length - 3);
+
+  const startIndex = cleaned.indexOf('\\documentclass');
+  const endIndex = cleaned.lastIndexOf('\\end{document}');
+
+  if (startIndex !== -1 && endIndex !== -1) {
+    cleaned = cleaned.substring(startIndex, endIndex + 14); // 14 is length of '\end{document}'
+  } else if (startIndex !== -1) {
+    cleaned = cleaned.substring(startIndex);
+  }
 
   return cleaned.trim();
 }
